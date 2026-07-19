@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rural STEM — Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1d3557">
+  <link rel="icon" href="favicon.png" type="image/png">
+
+
+</head>
+
+<body>
+  <h1>Rural STEM — Demo</h1>
+  <p>Offline-first gamified learning (grades 6–12)</p>
+
+  <h3>Play: Quick Math Quiz</h3>
+  <button id="startQuiz">Start Quiz</button>
+  <button id="viewProgress">View Local Progress</button>
+  <div id="progress" style="margin-top: 20px; font-weight: bold;"></div>
+
+  <div id="quizContainer"></div>
+  <div class="rewards">
+    <h2>🏆 Your Achievements</h2>
+    <p>Coins: <span id="coins">0</span></p>
+
+    <div class="progress-container">
+      <div id="progress-bar"></div>
+    </div>
+
+    <div id="badges"></div>
+  </div>
+
+  <p>Demo PWA • Offline-ready • Multilingual ready</p>
+  <!-- Link to JavaScript -->
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").then(() => {
+        console.log("✅ Service Worker Registered");
+      });
+    }
+  </script>
+</body>
+
+</html>
